@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        php: [8.3, 8.4, 8.5]
+        php: [8.4, 8.5]
 
     name: PHP ${{ matrix.php }}
 
@@ -44,6 +44,9 @@ jobs:
 
       - name: Generate app key
         run: php artisan key:generate
+
+      - name: Build dos assets
+        run: npm ci && npm run build
 
       - name: Execute tests
         run: php artisan test
