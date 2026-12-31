@@ -45,5 +45,8 @@ jobs:
       - name: Generate app key
         run: php artisan key:generate
 
+      - name: Build dos assets
+        run: npm ci && npm run build
+
       - name: Execute tests
         run: php artisan test
